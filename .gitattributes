@@ -1,0 +1,15 @@
+# Release packaging: `git archive` (bin/build-release.sh) excluye todo lo que
+# no es runtime publicable. El pipeline de build verifica después que el ZIP
+# no contenga nada de esta lista (defensa en profundidad).
+/tests export-ignore
+/bin export-ignore
+/.gitattributes export-ignore
+/.gitignore export-ignore
+/.github export-ignore
+
+# Los scripts de shell se ejecutan en Linux/CI: forzar LF siempre.
+*.sh text eol=lf
+/docs/screenshots export-ignore
+/README.md export-ignore
+/CONTRIBUTING.md export-ignore
+/SECURITY.md export-ignore
